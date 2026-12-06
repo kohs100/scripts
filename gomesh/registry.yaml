@@ -1,0 +1,80 @@
+version: 1
+revision: 1
+network:
+  name: hsko-network
+  ipv6_prefix: 'fd81:114:514::/64'
+  domain: mesh
+
+nodes:
+
+  oci:
+    peer_id: 12D3KooWGY97M1CV9W51LDoJM4R13vEWo2B4NoeAnxc5xxYUujPz
+    ipv6: 'fd81:114:514::1:1'
+    tags: [public]
+    endpoints:
+      - /ip4/144.24.83.188/tcp/4001
+      - /ip4/144.24.83.188/udp/4001/quic-v1
+      - /ip6/2603:c024:f:7700:d05:8333:28b7:3401/tcp/4001
+      - /ip6/2603:c024:f:7700:d05:8333:28b7:3401/udp/4001/quic-v1
+    relay: {enabled: true}
+  conoha:
+    peer_id: 12D3KooWEQdLV6GLqeBVHG46vgAJoGJcHRWPFnDzAU2aXsxTCbZ4
+    ipv6: 'fd81:114:514::1:2'
+    tags: [public,unmetered]
+    endpoints:
+      - /ip4/160.251.204.172/tcp/4001
+      - /ip4/160.251.204.172/udp/4001/quic-v1
+      - /ip6/2400:8500:2002:3174:160:251:204:172/tcp/4001
+      - /ip6/2400:8500:2002:3174:160:251:204:172/udp/4001/quic-v1
+    relay: {enabled: true}
+  hetzner:
+    peer_id: 12D3KooWLd1ypAz1NStfjtPGCim1JToHTVTU82p5Cbh5qZ1TMRCr
+    ipv6: 'fd81:114:514::1:3'
+    tags: [public]
+    endpoints:
+      - /ip4/5.78.142.102/tcp/4001
+      - /ip4/5.78.142.102/udp/4001/quic-v1
+      - /ip6/2a01:4ff:1f0:a07a::1/tcp/4001
+      - /ip6/2a01:4ff:1f0:a07a::1/udp/4001/quic-v1
+    relay: {enabled: true}
+  aws-jp:
+    peer_id: 12D3KooWBiW1CrniNyGH13oCR6Cum3pQDNxv4fYHvWXGVBC16QSs
+    ipv6: 'fd81:114:514::1:4'
+    tags: [public]
+    endpoints:
+      - /ip6/2406:da14:f2e:3b05:e911:1f7d:af25:d4a2/tcp/4001
+      - /ip6/2406:da14:f2e:3b05:e911:1f7d:af25:d4a2/udp/4001/quic-v1
+    relay: {enabled: true}
+
+  hwhs:
+    peer_id: 12D3KooWSCB1fmt21rspJHzLGXSuQAasHWQqgrC1kvnzAB2Q38oA
+    ipv6: 'fd81:114:514::2:1'
+    tags: [kaist]
+  gpunode:
+    peer_id: 12D3KooWSXjUshxyK4cwPvBY2chUYW3Z2CpveXy5WaTgfu5KUELT
+    ipv6: 'fd81:114:514::2:2'
+    tags: [kaist]
+  camel-hdd0:
+    peer_id: 12D3KooWNtkyQmKBJL7tJYTSErTM7pdpp8UhaZwiMYJt5enxfvoR
+    ipv6: 'fd81:114:514::2:3'
+    tags: [kaist]
+  repo-root:
+    peer_id: 12D3KooWH4e2gSsezk4aSTNDmnF7dtcAhBpi62jWYBvsnaiGV9bB
+    ipv6: 'fd81:114:514::2:4'
+    tags: [kaist]
+
+underlay:
+  rules:
+
+    - name: kaist-boundary
+      match:
+        local_tags: [kaist]
+        remote_ip_not_in: ['143.248.0.0/16', '192.168.0.0/16']
+      deny_transports: [quic]
+
+relay_policy:
+  classes:
+    bulk:
+      allowed_tags: [public,unmetered]
+    control:
+      allowed_tags: [public]
